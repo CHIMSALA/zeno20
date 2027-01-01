@@ -18,7 +18,6 @@
       <a href="#home">Home</a><a href="#catalogue">Catalogue</a><a href="#about">About</a>
     </nav>
     <div class="header-actions">
-      <a class="header-phone" id="headerPhone" href="#">+86 186 7255 8124</a>
       <a class="header-whatsapp" id="headerWhatsapp" href="#">WhatsApp <span>↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
     </div>
@@ -59,22 +58,8 @@
     <section class="delivery-note"><span>PLEASE NOTE</span><p>Product prices exclude shipping. Delivery charges are quoted separately after the cargo company measures the shipment. Product availability is confirmed when you enquire.</p></section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#home">ZENO<span>20</span></a><p>Discover more. Live better.</p><div><a id="footerWhatsapp" href="#">Contact on WhatsApp ↗</a><button id="adminOpen" class="admin-link">Admin</button></div><small>© <span id="year"></span> ZENO20. All rights reserved.</small></footer>
+  <footer class="site-footer"><a class="brand" href="#home">ZENO<span>20</span></a><p>Discover more. Live better.</p><div><a id="footerWhatsapp" href="#">Contact on WhatsApp ↗</a></div><small>© <span id="year"></span> ZENO20. All rights reserved.</small></footer>
 
-  <dialog class="admin-dialog" id="adminDialog">
-    <div class="admin-top"><div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h2>Manage products</h2></div><button class="close-button" id="adminClose" aria-label="Close">×</button></div>
-    <p class="admin-warning">Local prototype: changes are saved only in this browser on this device.</p>
-    <form id="productForm" class="product-form">
-      <input type="hidden" id="productId">
-      <label>Product name<input id="productName" required maxlength="90" placeholder="e.g. Wireless headphones"></label>
-      <div class="form-row"><label>Category<select id="productCategory" required></select></label><label>Price (TSh)<input id="productPrice" type="number" min="1" step="1" required placeholder="85000"></label></div>
-      <label>Image URL (optional)<input id="productImage" type="url" placeholder="https://..."></label>
-      <label>Description<textarea id="productDescription" rows="3" maxlength="260" placeholder="A short product description"></textarea></label>
-      <div class="form-actions"><button type="button" class="outline-button" id="resetForm">Clear</button><button class="gold-button" type="submit">SAVE PRODUCT</button></div>
-    </form>
-    <div class="admin-list-heading"><h3>Current products</h3><button id="resetDemo" class="text-button">Restore demo products</button></div>
-    <div id="adminProductList" class="admin-product-list"></div>
-  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
