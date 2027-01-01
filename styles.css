@@ -111,3 +111,17 @@
   .product-name{font-size:13px}
   .product-description{font-size:10px}
 }
+
+
+/* Category filter visibility — clearer labels without changing the layout or colour palette. */
+.catalogue-tools .category-chip{
+  font-size:14px;
+  font-weight:600;
+  padding:12px 15px;
+}
+@media(max-width:650px){
+  .catalogue-tools .category-chip{
+    font-size:13px;
+    padding:11px 14px;
+  }
+}
