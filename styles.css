@@ -5,3 +5,18 @@
 
 /* Independent air-cargo consultation — added without changing the approved visual theme. */
 .shipping-section{max-width:1320px;margin:0 auto;padding:35px 6.5% 100px;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.shipping-copy h2{font-family:var(--display);font-size:clamp(40px,4.5vw,60px);line-height:1.08;letter-spacing:-.065em;font-weight:500;color:var(--green);margin:0 0 20px}.shipping-copy h2 em{font-family:var(--serif);font-weight:400;color:#78917e}.shipping-copy>p:last-child{max-width:430px;color:var(--muted);font-size:13px;line-height:1.9}.shipping-card{background:var(--white);border:1px solid var(--line);padding:38px 40px;box-shadow:0 16px 45px #172b1b0a}.shipping-kicker{font-size:9px;letter-spacing:.17em;color:var(--green);font-weight:700}.shipping-card h3{font-family:var(--display);font-size:31px;line-height:1.12;letter-spacing:-.045em;color:var(--green);margin:18px 0 10px}.shipping-card>p{font-size:12px;color:var(--muted);margin:0 0 25px}.shipping-card .primary-button{display:inline-block}.shipping-card small{display:block;margin-top:20px;color:var(--muted);font-size:10px;line-height:1.7}@media(max-width:650px){.shipping-section{display:block;padding:5px 6% 70px}.shipping-copy h2{font-size:43px}.shipping-card{margin-top:28px;padding:28px 23px}.shipping-card h3{font-size:27px}}
+
+/* ZENO20 product photo gallery */
+.photo-count{position:absolute;right:10px;bottom:10px;border:0;background:#173f35;color:#fff;padding:8px 10px;font:9px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;z-index:2}
+.z20-gallery-overlay{position:fixed;inset:0;z-index:9999;background:rgba(12,20,16,.94);display:flex;align-items:center;justify-content:center;padding:22px}
+.z20-gallery{position:relative;width:min(900px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.z20-gallery-main{display:block;max-width:100%;width:auto;height:min(68vh,650px);object-fit:contain}
+.z20-gallery-close{position:absolute;right:0;top:-42px;border:0;background:transparent;color:white;font-size:36px;cursor:pointer}
+.z20-gallery-arrow{position:absolute;top:40%;z-index:2;border:1px solid #ffffff70;background:#172b22;color:white;width:42px;height:48px;font-size:30px;cursor:pointer}
+.z20-gallery-prev{left:0}.z20-gallery-next{right:0}
+.z20-gallery-caption{color:#fff;font:12px Arial,sans-serif;letter-spacing:.06em}
+.z20-gallery-thumbs{display:flex;justify-content:center;gap:8px;max-width:100%;overflow-x:auto;padding:4px}
+.z20-gallery-thumb{flex:none;width:58px;height:58px;padding:2px;border:1px solid transparent;background:transparent;cursor:pointer}
+.z20-gallery-thumb.active{border-color:#d7c28a}
+.z20-gallery-thumb img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.z20-gallery-overlay{padding:12px}.z20-gallery-main{height:58vh;max-width:100%}.z20-gallery-arrow{width:34px;height:42px;font-size:25px}.z20-gallery-thumb{width:48px;height:48px}}
