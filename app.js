@@ -72,7 +72,20 @@ function openProductDetails(product){
 }
 function renderCategories(){
   const wrap=$('categoryList');wrap.innerHTML='';
-  CATEGORIES.forEach(cat=>{const b=document.createElement('button');b.type='button';b.className='category-chip'+(activeCategory===cat?' active':'');b.textContent=cat;b.setAttribute('aria-pressed',String(activeCategory===cat));b.onclick=()=>{activeCategory=cat;renderCategories();renderProducts();};wrap.appendChild(b);});
+  const select=document.createElement('select');
+  select.className='category-dropdown';
+  select.setAttribute('aria-label','Choose a product category');
+  CATEGORIES.forEach(cat=>{
+    const option=document.createElement('option');
+    option.value=cat;option.textContent=cat;option.selected=activeCategory===cat;
+    select.appendChild(option);
+  });
+  select.value=activeCategory;
+  select.addEventListener('change',()=>{
+    activeCategory=select.value;
+    renderProducts();
+  });
+  wrap.appendChild(select);
 }
 function renderProducts(){
   const q=$('searchInput').value.trim().toLowerCase();
