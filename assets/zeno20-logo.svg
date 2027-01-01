@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" role="img" aria-labelledby="title"><title id="title">ZENO20 — Your Access to China’s Finds</title><image href="zeno20-logo.webp" x="0" y="0" width="820" height="320" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title">
+<title id="title">ZENO20</title>
+<g fill="none" stroke="#173f35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 48h68l-8 54H32z"/><path d="M39 48V34a19 19 0 0 1 38 0v14"/>
+<path d="M10 94c44-37 94-55 139-62" stroke="#91a795" stroke-width="7"/>
+</g>
+<text x="160" y="83" font-family="Manrope,Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="-5" fill="#173f35">ZENO</text>
+<text x="365" y="83" font-family="Manrope,Arial,sans-serif" font-size="76" font-weight="500" letter-spacing="-5" fill="#91a795">20</text>
+</svg>
