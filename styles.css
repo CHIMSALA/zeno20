@@ -45,3 +45,69 @@
 .z20-detail-enquire{display:inline-block;background:#173f35;color:#fff;text-decoration:none;padding:16px 20px;font-size:10px;letter-spacing:.08em}
 .z20-detail-note{font-size:10px;line-height:1.6;color:#828b81;margin-top:17px}
 @media(max-width:700px){.z20-detail-overlay{padding:0;align-items:flex-start}.z20-detail-panel{max-height:100vh;min-height:100vh;padding:55px 18px 28px}.z20-detail-layout{grid-template-columns:1fr;gap:10px}.z20-detail-photo-wrap{height: min(52vh,390px)}.z20-detail-info{padding:14px 0 20px}.z20-detail-name{font-size:30px}.z20-detail-description{margin:16px 0 23px}}
+
+
+/* Readability update — larger, more comfortable typography across desktop and mobile. */
+.announcement{font-size:11px}
+.desktop-nav a,.mobile-nav a{font-size:14px}
+.header-cta{font-size:13px}
+.menu-toggle{font-size:25px}
+.eyebrow{font-size:11px}
+.hero-description{font-size:16px;line-height:1.8}
+.primary-button{font-size:13px}
+.text-link{font-size:13px}
+.hero-footnote{font-size:12px}
+.visual-label{font-size:10px}
+.catalogue-tools .category-chip{font-size:12px;padding:10px 13px}
+.search-box input{font-size:13px}
+.result-line{font-size:11px}
+.product-category{font-size:10px}
+.product-name{font-size:16px;line-height:1.35}
+.product-description{font-size:12px;line-height:1.65}
+.product-price{font-size:14px}
+.inquire-button{font-size:10px}
+.empty-state p{font-size:14px}
+.about-intro>p:last-child{font-size:14px}
+.step h3{font-size:17px}
+.step p{font-size:13px}
+.delivery-note p,.delivery-note strong{font-size:12px}
+.footer-top>p{font-size:17px}
+.footer-contact{font-size:12px}
+.footer-bottom,.footer-bottom a{font-size:11px}
+.shipping-copy>p:last-child{font-size:15px}
+.shipping-card>p{font-size:14px}
+.shipping-card small{font-size:12px}
+.z20-detail-category{font-size:12px}
+.z20-detail-description{font-size:15px;line-height:1.85}
+.z20-detail-enquire{font-size:12px}
+.z20-detail-note{font-size:12px}
+
+@media(max-width:650px){
+  .announcement{font-size:9px}
+  .mobile-nav a{font-size:15px}
+  .hero-description{font-size:15px;line-height:1.8}
+  .hero-footnote{font-size:11px}
+  .section-aside{font-size:13px}
+  .category-chip{font-size:12px}
+  .search-box input{font-size:14px}
+  .result-line{font-size:10px}
+  .product-category{font-size:9px}
+  .product-name{font-size:14px;line-height:1.35}
+  .product-description{font-size:11px;line-height:1.6;min-height:42px}
+  .product-price{font-size:12px}
+  .inquire-button{font-size:9px}
+  .about-intro>p:last-child{font-size:14px}
+  .step h3{font-size:16px}
+  .step p{font-size:13px}
+  .delivery-note p,.delivery-note strong{font-size:12px}
+  .footer-top>p{font-size:16px}
+  .footer-contact{font-size:11px}
+  .footer-bottom,.footer-bottom a{font-size:10px}
+  .shipping-copy>p:last-child{font-size:14px}
+  .shipping-card>p{font-size:13px}
+  .z20-detail-description{font-size:14px}
+}
+@media(max-width:380px){
+  .product-name{font-size:13px}
+  .product-description{font-size:10px}
+}
