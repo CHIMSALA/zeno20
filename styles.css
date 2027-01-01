@@ -44,7 +44,7 @@
 .z20-detail-description{font-size:13px;line-height:1.9;color:#606b62;white-space:pre-wrap;margin:22px 0 30px}
 .z20-detail-enquire{display:inline-block;background:#173f35;color:#fff;text-decoration:none;padding:16px 20px;font-size:10px;letter-spacing:.08em}
 .z20-detail-note{font-size:10px;line-height:1.6;color:#828b81;margin-top:17px}
-@media(max-width:700px){.z20-detail-overlay{padding:0;align-items:flex-start}.z20-detail-panel{max-height:100vh;min-height:100vh;padding:55px 18px 28px}.z20-detail-layout{grid-template-columns:1fr;gap:10px}.z20-detail-photo-wrap{height: min(52vh,390px)}.z20-detail-info{padding:14px 0 20px}.z20-detail-name{font-size:30px}.z20-detail-description{margin:16px 0 23px}}
+@media(max-width:700px){.z20-detail-overlay{padding:0;align-items:flex-start}.z20-detail-panel{max-height:100vh;min-height:100vh;padding:55px 18px 28px}.z20-detail-layout{grid-template-columns:1fr;gap:10px}.z20-detail-photo-wrap{height:clamp(180px,32vh,250px)}.z20-detail-main-photo{object-fit:contain}.z20-detail-info{padding:14px 0 20px}.z20-detail-name{font-size:30px}.z20-detail-description{margin:16px 0 23px}}
 
 
 /* Readability update — larger, more comfortable typography across desktop and mobile. */
@@ -138,29 +138,4 @@
   .brand-logo img{width:160px;max-height:64px}
   .footer-contact{font-size:13px;gap:8px}
   .footer-contact .whatsapp-icon{width:23px;height:23px}
-}
-
-/* Mobile product details: compact, balanced layout with no oversized zoom. */
-.z20-detail-overlay{padding:16px}
-.z20-detail-panel{width:min(920px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:34px}
-.z20-detail-photo-wrap{height:clamp(260px,52vh,460px)}
-.z20-detail-main-photo{max-width:100%;max-height:100%;object-fit:contain}
-@media(max-width:700px){
-  .z20-detail-overlay{padding:0;align-items:stretch}
-  .z20-detail-panel{width:100%;min-height:100dvh;max-height:100dvh;padding:54px 16px 24px;overflow-y:auto}
-  .z20-detail-layout{display:flex;flex-direction:column;gap:12px}
-  .z20-detail-gallery{width:100%;min-width:0}
-  .z20-detail-photo-wrap{height:clamp(210px,38dvh,330px);width:100%;overflow:hidden}
-  .z20-detail-main-photo{width:100%;height:100%;object-fit:contain}
-  .z20-detail-thumbs{gap:7px;padding:9px 0 3px}
-  .z20-detail-thumb{width:52px;height:52px}
-  .z20-detail-info{width:100%;padding:8px 0 14px}
-  .z20-detail-category{font-size:10px;margin-bottom:8px}
-  .z20-detail-name{font-size:clamp(24px,7vw,30px);line-height:1.15;margin-bottom:10px}
-  .z20-detail-price{font-size:18px;padding-bottom:14px}
-  .z20-detail-description{font-size:13px;line-height:1.65;margin:13px 0 18px;overflow-wrap:anywhere}
-  .z20-detail-enquire{display:block;text-align:center;width:100%;padding:15px 12px;font-size:11px}
-  .z20-detail-note{font-size:11px;margin-top:10px}
-  .z20-detail-close{position:fixed;top:8px;right:12px;background:#f5f4ef;border-radius:50%;width:38px;height:38px;line-height:32px;font-size:30px}
-  .z20-detail-arrow{width:32px;height:38px;font-size:23px}
 }
