@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Discover products at ZENO20. Browse our catalogue and enquire through WhatsApp." />
+  <title>ZENO20 — Discover More. Live Better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ZENO20 home">ZENO<span>20</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#catalogue">Catalogue</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-whatsapp" id="headerWhatsapp" href="#">WhatsApp <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav"><a href="#home">Home</a><a href="#catalogue">Catalogue</a><a href="#about">About</a></nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A WORLD OF CHOICE</p>
+        <h1>Discover more.<br><em>Choose better.</em></h1>
+        <p class="hero-description">Thoughtfully sourced finds, all in one place. Explore the catalogue and contact us directly to enquire.</p>
+        <a class="gold-button" href="#catalogue">EXPLORE THE CATALOGUE <span>↗</span></a>
+        <p class="hero-note">Straightforward prices. Personal service.</p>
+      </div>
+      <div class="hero-art" aria-label="Decorative dark luxury product display">
+        <div class="art-glow"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-word">Z<span>20</span></div><div class="art-caption">THE EDIT · 2027</div>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Explore the catalogue</h2></div><p class="section-aside">Find something worth bringing home.</p></div>
+      <div class="catalogue-tools">
+        <div class="category-list" id="categoryList" aria-label="Product categories"></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+      </div>
+      <div class="result-line"><span id="resultCount">0 products</span><span>Prices shown in Tanzanian shillings</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>✦</div><h3>No products found</h3><p>Try another search or category.</p></div>
+    </section>
+
+    <section class="service-strip" id="about">
+      <div><span class="strip-icon">01</span><h3>Browse with ease</h3><p>Explore products and clear, fixed prices.</p></div>
+      <div><span class="strip-icon">02</span><h3>Enquire on WhatsApp</h3><p>Ask us about the product you are interested in.</p></div>
+      <div><span class="strip-icon">03</span><h3>Delivery quoted separately</h3><p>Shipping is calculated by the cargo company after measurement.</p></div>
+    </section>
+    <section class="delivery-note"><span>PLEASE NOTE</span><p>Product prices exclude shipping. Delivery charges are quoted separately after the cargo company measures the shipment. Product availability is confirmed when you enquire.</p></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home">ZENO<span>20</span></a><p>Discover more. Live better.</p><div><a id="footerWhatsapp" href="#">Contact on WhatsApp ↗</a><button id="adminOpen" class="admin-link">Admin</button></div><small>© <span id="year"></span> ZENO20. All rights reserved.</small></footer>
+
+  <dialog class="admin-dialog" id="adminDialog">
+    <div class="admin-top"><div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h2>Manage products</h2></div><button class="close-button" id="adminClose" aria-label="Close">×</button></div>
+    <p class="admin-warning">Local prototype: changes are saved only in this browser on this device.</p>
+    <form id="productForm" class="product-form">
+      <input type="hidden" id="productId">
+      <label>Product name<input id="productName" required maxlength="90" placeholder="e.g. Wireless headphones"></label>
+      <div class="form-row"><label>Category<select id="productCategory" required></select></label><label>Price (TSh)<input id="productPrice" type="number" min="1" step="1" required placeholder="85000"></label></div>
+      <label>Image URL (optional)<input id="productImage" type="url" placeholder="https://..."></label>
+      <label>Description<textarea id="productDescription" rows="3" maxlength="260" placeholder="A short product description"></textarea></label>
+      <div class="form-actions"><button type="button" class="outline-button" id="resetForm">Clear</button><button class="gold-button" type="submit">SAVE PRODUCT</button></div>
+    </form>
+    <div class="admin-list-heading"><h3>Current products</h3><button id="resetDemo" class="text-button">Restore demo products</button></div>
+    <div id="adminProductList" class="admin-product-list"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
