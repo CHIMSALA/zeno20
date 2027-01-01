@@ -1,6 +1,6 @@
 // ZENO20 catalogue — customer-facing website
 const WHATSAPP_NUMBER = '8618672558124';
-const CATEGORIES = ['All categories','Electronics','Fashion','Home & Living','Accessories','Phones & Gadgets','Shoes & Bags','Beauty & Personal Care'];
+const CATEGORIES = ['All categories','Electronics','Fashion','Home & Living','Accessories','Phones & Gadgets','Shoes & Bags','Beauty & Personal Care','Sports & Outdoors'];
 const DEMO_PRODUCTS = [
   {id:'demo-1',name:'Wireless Headphones',category:'Electronics',price:85000,description:'A sample listing. Replace with your product details.',images:[]},
   {id:'demo-2',name:'Classic Everyday Watch',category:'Accessories',price:120000,description:'A sample listing. Replace with your product details.',images:[]},
