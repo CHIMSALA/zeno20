@@ -1,29 +1,18 @@
-# ZENO20 local website prototype
+# ZENO20 website
 
-A responsive product catalogue prototype for ZENO20. It has product categories, product search, fixed TSh prices, WhatsApp inquiry links, and a basic local product editor.
+A responsive, customer-facing product catalogue for ZENO20.
 
-## Run locally
+## Files
+- `index.html` — page structure and content
+- `styles.css` — responsive visual design
+- `app.js` — product catalogue, category filters, search and WhatsApp enquiries
 
-### Option A — Python (if installed)
-1. Open a terminal in this folder.
-2. Run: `python -m http.server 8000`
-3. Open: `http://localhost:8000`
+## Publish on GitHub Pages
+Upload and replace `index.html`, `styles.css` and `app.js` in the repository root, then commit the changes.
 
-### Option B — VS Code
-Install the **Live Server** extension, open this folder, right-click `index.html`, and choose **Open with Live Server**.
+## Before public promotion
+The eight products currently shown are demonstration listings with example prices and descriptions. Replace them with verified products, current prices in TSh, product images and accurate descriptions before promoting the catalogue.
 
-## Before using it
+WhatsApp enquiries are directed to the number configured in `app.js`.
 
-1. Open `app.js`.
-2. Replace `255700000000` in `WHATSAPP_NUMBER` with your real WhatsApp number, using country code and digits only (no `+`, spaces, or leading local zero).
-3. Replace the sample/demo products with your actual products using the **Admin** link at the bottom of the website.
-4. Add image URLs for product photos when creating or editing products.
-
-## Important prototype limitations
-
-- Products are saved in browser `localStorage` on this device only. They do not sync to another phone or computer.
-- The Admin link is not password-protected. This is a local development prototype, not ready for public deployment as an admin system.
-- Before publishing, add a secure server-side admin login and database, validate product images and data, and configure backups.
-- The product prices and products included are examples only, not real offers or confirmed stock.
-- Shipping is not included in product prices; the page explains that cargo charges are quoted separately after measurement.
-- The domain can be connected later by deploying the finished site to a hosting provider and pointing the domain's DNS records to that host.
+There is no public admin panel. Product changes currently require editing the product list in `app.js` and publishing the updated file. A secure private product-management dashboard can be added separately later.
