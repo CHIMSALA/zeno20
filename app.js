@@ -16,24 +16,59 @@ const $=id=>document.getElementById(id);
 function money(value){return 'TSh '+Number(value).toLocaleString('en-US');}
 function productImages(p){if(Array.isArray(p.images)&&p.images.length)return p.images;if(p.image)return [p.image];return [];}
 function whatsappUrl(p){const msg=`Hello ZENO20, I would like to enquire about: ${p.name}. Listed price: ${money(p.price)}. Is it available?`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
-function openGallery(photos,name,start=0){
-  if(!photos.length)return;
-  let index=start;
+function openProductDetails(product){
+  const photos=productImages(product);
+  let index=0;
   const overlay=document.createElement('div');
-  overlay.className='z20-gallery-overlay';
-  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',name+' photo gallery');
-  overlay.innerHTML=`<div class="z20-gallery"><button class="z20-gallery-close" aria-label="Close gallery">×</button><button class="z20-gallery-arrow z20-gallery-prev" aria-label="Previous photo">‹</button><img class="z20-gallery-main" alt=""><button class="z20-gallery-arrow z20-gallery-next" aria-label="Next photo">›</button><div class="z20-gallery-caption"></div><div class="z20-gallery-thumbs"></div></div>`;
+  overlay.className='z20-detail-overlay';
+  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',product.name+' details');
+  overlay.innerHTML=`<section class="z20-detail-panel">
+    <button class="z20-detail-close" aria-label="Close product details">×</button>
+    <div class="z20-detail-layout">
+      <div class="z20-detail-gallery">
+        <div class="z20-detail-photo-wrap">
+          <button class="z20-detail-arrow z20-detail-prev" aria-label="Previous photo">‹</button>
+          <img class="z20-detail-main-photo" alt="">
+          <button class="z20-detail-arrow z20-detail-next" aria-label="Next photo">›</button>
+        </div>
+        <div class="z20-detail-thumbs"></div>
+        <div class="z20-detail-photo-count"></div>
+      </div>
+      <div class="z20-detail-info">
+        <div class="z20-detail-category"></div>
+        <h2 class="z20-detail-name"></h2>
+        <div class="z20-detail-price"></div>
+        <div class="z20-detail-description"></div>
+        <a class="z20-detail-enquire" target="_blank" rel="noopener noreferrer">ENQUIRE ON WHATSAPP ↗</a>
+        <p class="z20-detail-note">Product price only. Shipping is quoted separately.</p>
+      </div>
+    </div>
+  </section>`;
   document.body.appendChild(overlay);
-  const main=overlay.querySelector('.z20-gallery-main'),caption=overlay.querySelector('.z20-gallery-caption'),thumbs=overlay.querySelector('.z20-gallery-thumbs');
-  function show(n){index=(n+photos.length)%photos.length;main.src=photos[index];main.alt=name+' — photo '+(index+1);caption.textContent=name+' · '+(index+1)+' / '+photos.length;thumbs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===index));}
-  photos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='z20-gallery-thumb';const im=document.createElement('img');im.src=src;im.alt='View photo '+(i+1);b.appendChild(im);b.addEventListener('click',()=>show(i));thumbs.appendChild(b);});
-  overlay.querySelector('.z20-gallery-close').onclick=()=>overlay.remove();
-  overlay.querySelector('.z20-gallery-prev').onclick=()=>show(index-1);
-  overlay.querySelector('.z20-gallery-next').onclick=()=>show(index+1);
-  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
-  const keyHandler=e=>{if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',keyHandler);}if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);};
-  document.addEventListener('keydown',keyHandler);
-  show(index);
+  const main=overlay.querySelector('.z20-detail-main-photo');
+  const thumbs=overlay.querySelector('.z20-detail-thumbs');
+  const photoCount=overlay.querySelector('.z20-detail-photo-count');
+  const prev=overlay.querySelector('.z20-detail-prev'),next=overlay.querySelector('.z20-detail-next');
+  overlay.querySelector('.z20-detail-category').textContent=product.category||'';
+  overlay.querySelector('.z20-detail-name').textContent=product.name||'';
+  overlay.querySelector('.z20-detail-price').textContent=money(product.price);
+  overlay.querySelector('.z20-detail-description').textContent=product.description||'No additional description provided.';
+  overlay.querySelector('.z20-detail-enquire').href=whatsappUrl(product);
+  function show(n){
+    if(!photos.length){main.style.display='none';prev.style.display='none';next.style.display='none';photoCount.textContent='No photos available';return;}
+    index=(n+photos.length)%photos.length;main.src=photos[index];main.alt=product.name+' — photo '+(index+1);
+    photoCount.textContent='PHOTO '+(index+1)+' OF '+photos.length;
+    thumbs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===index));
+    prev.style.display=photos.length>1?'block':'none';next.style.display=photos.length>1?'block':'none';
+  }
+  photos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='z20-detail-thumb';const im=document.createElement('img');im.src=src;im.alt='View photo '+(i+1);b.appendChild(im);b.onclick=()=>show(i);thumbs.appendChild(b);});
+  prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);
+  const close=()=>{overlay.remove();document.removeEventListener('keydown',keys);};
+  overlay.querySelector('.z20-detail-close').onclick=close;
+  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+  const keys=e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);};
+  document.addEventListener('keydown',keys);
+  show(0);
 }
 function renderCategories(){
   const wrap=$('categoryList');wrap.innerHTML='';
@@ -50,8 +85,8 @@ function renderProducts(){
     const photos=productImages(p);
     if(photos.length){
       const img=document.createElement('img');img.src=photos[0];img.alt=p.name;img.loading='lazy';img.onerror=()=>{image.innerHTML='<span class="image-placeholder">Z20</span>';};image.appendChild(img);
-      if(photos.length>1){const count=document.createElement('button');count.type='button';count.className='photo-count';count.textContent='VIEW ALL '+photos.length+' PHOTOS';count.onclick=()=>openGallery(photos,p.name);image.appendChild(count);}
-      image.style.cursor='zoom-in';image.title='View product photos';image.addEventListener('click',()=>openGallery(photos,p.name));
+      if(photos.length>1){const count=document.createElement('span');count.className='photo-count';count.textContent=photos.length+' PHOTOS';image.appendChild(count);}
+      image.style.cursor='pointer';
     }else{const ph=document.createElement('span');ph.className='image-placeholder';ph.textContent='Z20';image.appendChild(ph);}
     const info=document.createElement('div');info.className='product-info';
     const cat=document.createElement('div');cat.className='product-category';cat.textContent=p.category;
@@ -60,7 +95,7 @@ function renderProducts(){
     const bottom=document.createElement('div');bottom.className='product-bottom';
     const price=document.createElement('strong');price.className='product-price';price.textContent=money(p.price);
     const link=document.createElement('a');link.className='inquire-button';link.textContent='ENQUIRE ↗';link.href=whatsappUrl(p);link.target='_blank';link.rel='noopener noreferrer';
-    bottom.append(price,link);info.append(cat,name,desc,bottom);card.append(image,info);grid.appendChild(card);
+    bottom.append(price,link);info.append(cat,name,desc,bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
   });
 }
 async function loadPublishedProducts(){
