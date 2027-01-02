@@ -330,3 +330,10 @@
 
 /* Estimated packed weight shown on catalogue cards */
 .product-estimated-weight{font-size:12px;line-height:1.45;font-weight:650;color:#315b4e;background:#edf2ec;border:1px solid #dce6dc;border-radius:8px;padding:7px 9px;margin:10px 0 2px;}
+
+
+/* Clear product details action on catalogue cards */
+.product-details-button{border:1px solid #9aab9b;background:transparent;color:var(--green);padding:10px 12px;font:700 9px var(--sans);letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s;}
+.product-details-button:hover,.product-details-button:focus-visible{background:var(--green);color:#fff;outline:none;}
+.product-bottom{flex-wrap:wrap;}
+@media(max-width:650px){.product-details-button{padding:9px 10px;font-size:8px;}}
