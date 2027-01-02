@@ -218,7 +218,7 @@ function renderCategories(){
 }
 function renderProducts(){
   const q=$('searchInput').value.trim().toLowerCase();
-  let filtered=PRODUCTS.filter(p=>getSellingPrice(p)>0&&(activeCategory==='All categories'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||''}`).toLowerCase().includes(q)&&(($('availabilityFilter')?.value||'All')==='All'||(p.availability||'Available')===$('availabilityFilter').value));const sort=$('sortFilter')?.value||'newest';if(sort==='price-low')filtered.sort((a,b)=>getSellingPrice(a)-getSellingPrice(b));else if(sort==='price-high')filtered.sort((a,b)=>getSellingPrice(b)-getSellingPrice(a));else if(sort==='name')filtered.sort((a,b)=>a.name.localeCompare(b.name));
+  let filtered=PRODUCTS.filter(p=>getSellingPrice(p)>0&&(activeCategory==='All categories'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||''}`).toLowerCase().includes(q));const sort=$('sortFilter')?.value||'newest';if(sort==='price-low')filtered.sort((a,b)=>getSellingPrice(a)-getSellingPrice(b));else if(sort==='price-high')filtered.sort((a,b)=>getSellingPrice(b)-getSellingPrice(a));else if(sort==='name')filtered.sort((a,b)=>a.name.localeCompare(b.name));
   const grid=$('productGrid');grid.innerHTML='';
   $('resultCount').textContent=`${filtered.length} ${filtered.length===1?'item':'items'}`;$('emptyState').hidden=filtered.length!==0;
   filtered.forEach(p=>{
@@ -250,7 +250,7 @@ async function loadPublishedProducts(){
   renderProducts();
 }
 function init(){
-  $('year').textContent=new Date().getFullYear();$('searchInput').addEventListener('input',renderProducts);$('availabilityFilter')?.addEventListener('change',renderProducts);$('sortFilter')?.addEventListener('change',renderProducts);
+  $('year').textContent=new Date().getFullYear();$('searchInput').addEventListener('input',renderProducts);$('sortFilter')?.addEventListener('change',renderProducts);
   const menu=$('menuToggle');menu.addEventListener('click',()=>{const open=$('mobileNav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');});
   $('mobileNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('mobileNav').classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');}));
   $('footerWhatsapp').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello ZENO20, I would like to make an enquiry.')}`;
