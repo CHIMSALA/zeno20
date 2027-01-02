@@ -554,3 +554,7 @@ html{scroll-padding-top:92px}
 .z20-choice-field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cbd8ca;border-radius:7px;background:#fffefa;color:var(--green);font:600 13px var(--sans);}
 .z20-cart-item-info small{display:block;margin:5px 0;color:var(--green);font-size:12px;font-weight:700;}
 @media(max-width:480px){.z20-detail-choices{grid-template-columns:1fr;}}
+
+/* ZENO20 shopping improvements */
+.z20-stock-badge{display:inline-flex;margin:7px 0 3px;padding:5px 9px;border-radius:20px;background:#e7eee8;color:#173d35;font-size:11px;font-weight:700;letter-spacing:.04em}.z20-stock-badge.out{background:#f8e7e4;color:#9b342b}.z20-stock-badge.soon{background:#f5efdc;color:#80621e}
+.z20-image-lightbox{position:fixed;inset:0;z-index:10020;background:rgba(10,15,12,.94);display:flex;align-items:center;justify-content:center;padding:24px}.z20-image-lightbox img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:8px}.z20-image-lightbox button{position:absolute;top:18px;right:22px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#173d35;font-size:30px;cursor:pointer}
