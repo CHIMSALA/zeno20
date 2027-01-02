@@ -68,6 +68,7 @@ function openProductDetails(product){
   }
   overlay.querySelector('.z20-detail-description').textContent=product.description||'No additional description provided.';
   overlay.querySelector('.z20-detail-enquire').href=whatsappUrl(product);
+  const addDetail=document.createElement('button');addDetail.type='button';addDetail.className='z20-detail-add-cart';addDetail.textContent='ADD TO CART';addDetail.onclick=()=>{addToCart(product);addDetail.textContent='ADDED TO CART ✓';};overlay.querySelector('.z20-detail-enquire').insertAdjacentElement('beforebegin',addDetail);
   function show(n){
     if(!photos.length){main.style.display='none';prev.style.display='none';next.style.display='none';photoCount.textContent='No photos available';return;}
     index=(n+photos.length)%photos.length;main.src=photos[index];main.alt=product.name+' — photo '+(index+1);
@@ -83,6 +84,51 @@ function openProductDetails(product){
   const keys=e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);};
   document.addEventListener('keydown',keys);
   show(0);
+}
+const CART_KEY='zeno20_cart_v1';
+let CART=[];
+function productKey(p){return String(p.id||p.name);}
+function loadCart(){try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||'[]');CART=Array.isArray(saved)?saved:[];}catch(e){CART=[];}}
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(CART));}catch(e){console.info('Cart could not be saved on this device.');}updateCartCount();}
+function updateCartCount(){const count=CART.reduce((n,item)=>n+item.quantity,0);const badge=$('cartCount');if(badge)badge.textContent=String(count);const button=$('cartButton');if(button)button.setAttribute('aria-label','Shopping cart, '+count+' items');}
+function addToCart(p){const key=productKey(p),existing=CART.find(item=>item.key===key);if(existing){existing.quantity+=1;}else{CART.push({key,name:p.name,price:getSellingPrice(p),quantity:1});}saveCart();const button=$('cartButton');if(button){button.classList.add('cart-added');setTimeout(()=>button.classList.remove('cart-added'),650);} }
+function openCart(){
+  const old=$('z20CartOverlay');if(old)old.remove();
+  const overlay=document.createElement('div');overlay.id='z20CartOverlay';overlay.className='z20-cart-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Your shopping cart');
+  const panel=document.createElement('section');panel.className='z20-cart-panel';
+  const head=document.createElement('div');head.className='z20-cart-head';const title=document.createElement('h2');title.textContent='Your shopping cart';const close=document.createElement('button');close.type='button';close.className='z20-cart-close';close.textContent='×';close.setAttribute('aria-label','Close cart');head.append(title,close);
+  const list=document.createElement('div');list.className='z20-cart-list';
+  const footer=document.createElement('div');footer.className='z20-cart-footer';
+  panel.append(head,list,footer);overlay.appendChild(panel);document.body.appendChild(overlay);
+  const closeCart=()=>overlay.remove();close.onclick=closeCart;overlay.addEventListener('click',e=>{if(e.target===overlay)closeCart();});
+  function draw(){
+    list.innerHTML='';footer.innerHTML='';
+    if(!CART.length){const empty=document.createElement('p');empty.className='z20-cart-empty';empty.textContent='Your cart is empty. Add a few products from the collection.';list.appendChild(empty);return;}
+    CART.forEach(item=>{
+      const row=document.createElement('article');row.className='z20-cart-item';
+      const details=document.createElement('div');details.className='z20-cart-item-info';const name=document.createElement('strong');name.textContent=item.name;const price=document.createElement('span');price.textContent=money(item.price)+' each';details.append(name,price);
+      const controls=document.createElement('div');controls.className='z20-cart-controls';
+      const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Reduce quantity');const qty=document.createElement('span');qty.textContent=String(item.quantity);const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase quantity');const remove=document.createElement('button');remove.type='button';remove.className='z20-cart-remove';remove.textContent='Remove';
+      minus.onclick=()=>{item.quantity-=1;if(item.quantity<1)CART=CART.filter(x=>x.key!==item.key);saveCart();draw();};
+      plus.onclick=()=>{item.quantity+=1;saveCart();draw();};remove.onclick=()=>{CART=CART.filter(x=>x.key!==item.key);saveCart();draw();};
+      controls.append(minus,qty,plus,remove);row.append(details,controls);list.appendChild(row);
+    });
+    const total=CART.reduce((sum,item)=>sum+item.price*item.quantity,0);
+    const summary=document.createElement('div');summary.className='z20-cart-total';const label=document.createElement('span');label.textContent='Product total';const amount=document.createElement('strong');amount.textContent=money(total);summary.append(label,amount);
+    const note=document.createElement('p');note.className='z20-cart-note';note.textContent='Shipping and delivery fees are not included. They will be confirmed separately.';
+    const send=document.createElement('a');send.className='z20-cart-send';send.target='_blank';send.rel='noopener noreferrer';send.textContent='SEND ORDER VIA WHATSAPP ↗';
+    const lines=CART.map((item,i)=>(i+1)+'. '+item.name+' — Qty: '+item.quantity+' — '+money(item.price*item.quantity));
+    const message='Hello ZENO20, I would like to place an order:\n\n'+lines.join('\n')+'\n\nProduct total: '+money(total)+'\nShipping/delivery fee: To be confirmed separately. Please confirm availability and the next steps.';
+    send.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
+    footer.append(summary,note,send);
+  }
+  const keys=e=>{if(e.key==='Escape'){closeCart();document.removeEventListener('keydown',keys);}};document.addEventListener('keydown',keys);
+  draw();
+}
+function setupCartButton(){
+  const header=document.querySelector('.site-header');if(!header||$('cartButton'))return;
+  const button=document.createElement('button');button.type='button';button.id='cartButton';button.className='z20-cart-button';button.innerHTML='<span aria-hidden="true">♧</span> Cart <b id="cartCount">0</b>';button.onclick=openCart;
+  const cta=header.querySelector('.header-cta');header.insertBefore(button,cta||null);updateCartCount();
 }
 function renderCategories(){
   const wrap=$('categoryList');wrap.innerHTML='';
@@ -136,8 +182,9 @@ function renderProducts(){
     if(Number.isFinite(weight)&&weight>0){weightLine=document.createElement('p');weightLine.className='product-estimated-weight';weightLine.textContent='Estimated packed weight: From '+weight.toLocaleString('en-US',{maximumFractionDigits:2})+' kg';}
     const price=document.createElement('strong');price.className='product-price';price.textContent=money(getSellingPrice(p));
     const details=document.createElement('button');details.type='button';details.className='product-details-button';details.textContent='VIEW DETAILS';details.setAttribute('aria-label','View details for '+p.name);details.onclick=()=>openProductDetails(p);
+    const add=document.createElement('button');add.type='button';add.className='product-add-cart';add.textContent='ADD TO CART';add.setAttribute('aria-label','Add '+p.name+' to cart');add.onclick=()=>addToCart(p);
     const link=document.createElement('a');link.className='inquire-button';link.textContent='ENQUIRE ↗';link.href=whatsappUrl(p);link.target='_blank';link.rel='noopener noreferrer';
-    bottom.append(price,details,link);info.append(cat,name);if(weightLine)info.appendChild(weightLine);info.append(bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
+    bottom.append(price,details,add,link);info.append(cat,name);if(weightLine)info.appendChild(weightLine);info.append(bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
   });
 }
 async function loadPublishedProducts(){
@@ -151,6 +198,6 @@ function init(){
   const menu=$('menuToggle');menu.addEventListener('click',()=>{const open=$('mobileNav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');});
   $('mobileNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('mobileNav').classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');}));
   $('footerWhatsapp').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello ZENO20, I would like to make an enquiry.')}`;
-  renderCategories();loadPublishedProducts();
+  loadCart();setupCartButton();renderCategories();loadPublishedProducts();
 }
 document.addEventListener('DOMContentLoaded',init);
