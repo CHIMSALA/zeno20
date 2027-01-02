@@ -11,10 +11,10 @@ const DEMO_PRODUCTS = [
   {id:'demo-7',name:'Skincare Essentials Set',category:'Beauty & Personal Care',price:75000,description:'A sample listing. Replace with your product details.',images:[]},
   {id:'demo-8',name:'Portable Bluetooth Speaker',category:'Electronics',price:99000,description:'A sample listing. Replace with your product details.',images:[]}
 ];
-let PRODUCTS=[...DEMO_PRODUCTS], activeCategory='All categories',CNY_TO_TZS=0;
+let PRODUCTS=[...DEMO_PRODUCTS], activeCategory='All categories',CNY_TO_TZS=0,ROUND_TO_TZS=500;
 
 const $=id=>document.getElementById(id);
-function getSellingPrice(product){const cny=Number(product.supplierPriceCny);return cny>0&&CNY_TO_TZS>0?Math.round(cny*CNY_TO_TZS):Number(product.price)||0;}
+function getSellingPrice(product){const cny=Number(product.sellingPriceCny);if(cny>0&&CNY_TO_TZS>0){const raw=cny*CNY_TO_TZS;const step=ROUND_TO_TZS===1000?1000:500;return Math.round(raw/step)*step;}return Number(product.price)||0;}
 function money(value){return 'TSh '+Number(value).toLocaleString('en-US');}
 function productImages(p){if(Array.isArray(p.images)&&p.images.length)return p.images;if(p.image)return [p.image];return [];}
 function whatsappUrl(p){const msg=`Hello ZENO20, I would like to enquire about: ${p.name}. Listed price: ${money(getSellingPrice(p))}. Is it available?`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
@@ -115,7 +115,7 @@ function renderCategories(){
 }
 function renderProducts(){
   const q=$('searchInput').value.trim().toLowerCase();
-  const filtered=PRODUCTS.filter(p=>Number(p.price)>0&&(activeCategory==='All categories'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||''}`).toLowerCase().includes(q));
+  const filtered=PRODUCTS.filter(p=>getSellingPrice(p)>0&&(activeCategory==='All categories'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||''}`).toLowerCase().includes(q));
   const grid=$('productGrid');grid.innerHTML='';
   $('resultCount').textContent=`${filtered.length} ${filtered.length===1?'item':'items'}`;$('emptyState').hidden=filtered.length!==0;
   filtered.forEach(p=>{
@@ -141,7 +141,7 @@ function renderProducts(){
   });
 }
 async function loadPublishedProducts(){
-  try{const rr=await fetch(`exchange-rate.json?v=${Date.now()}`,{cache:'no-store'});if(rr.ok){const rd=await rr.json();CNY_TO_TZS=Number(rd.cnyToTzs)||0;}}catch(e){console.info('Exchange rate unavailable',e)}
+  try{const rr=await fetch(`exchange-rate.json?v=${Date.now()}`,{cache:'no-store'});if(rr.ok){const rd=await rr.json();CNY_TO_TZS=Number(rd.cnyToTzs)||0;ROUND_TO_TZS=Number(rd.roundToTzs)===1000?1000:500;}}catch(e){console.info('Exchange rate unavailable',e)}
   try{const response=await fetch(`products.json?v=${Date.now()}`,{cache:'no-store'});if(!response.ok)throw new Error('Product list not published yet.');const data=await response.json();if(Array.isArray(data))PRODUCTS=data;}
   catch(error){console.info('ZENO20: Showing starter catalogue until products are published.',error);}
   renderProducts();
