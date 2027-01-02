@@ -586,3 +586,22 @@ html{scroll-padding-top:92px}
  .product-bottom{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
  .product-bottom .product-details-button,.product-bottom .inquire-button{min-height:40px;padding:8px 4px;font-size:8px}
 }
+
+
+/* Refined catalogue controls — quiet, modern and consistent with ZENO20 */
+.catalogue-tools{display:flex;align-items:center;gap:14px}
+.catalogue-tools .search-box{flex:1;min-width:220px;max-width:440px;min-height:48px;padding:0 15px;border:1px solid #dfe5dc;border-radius:10px;background:#fffefa;box-shadow:0 3px 12px rgba(23,63,53,.035);transition:border-color .2s,box-shadow .2s}
+.catalogue-tools .search-box:focus-within{border-color:#78917e;box-shadow:0 0 0 3px rgba(120,145,126,.13)}
+.catalogue-tools .search-box span{font-size:21px;color:#78917e}
+.catalogue-tools .search-box input{width:100%;font-size:13px}
+.catalogue-filter.catalogue-sort{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 13px;border:1px solid #dfe5dc;border-radius:10px;background:#f8f8f3;color:#718075;box-shadow:0 3px 12px rgba(23,63,53,.025);white-space:nowrap}
+.catalogue-sort>span{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#809082}
+.catalogue-sort select{appearance:none;-webkit-appearance:none;min-width:132px;min-height:44px;padding:0 24px 0 0;border:0;outline:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23173f35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center;color:var(--green);font:700 12px var(--sans);cursor:pointer}
+.catalogue-sort:focus-within{border-color:#78917e;box-shadow:0 0 0 3px rgba(120,145,126,.12)}
+@media(max-width:900px){.catalogue-tools{flex-wrap:wrap}.catalogue-tools .search-box{max-width:none}}
+@media(max-width:650px){
+ .catalogue-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .catalogue-tools .search-box{width:100%;max-width:none;min-width:0;margin:0;min-height:48px}
+ .catalogue-filter.catalogue-sort{width:100%;justify-content:space-between;min-height:48px}
+ .catalogue-sort select{flex:1;text-align:right;min-width:0}
+}
