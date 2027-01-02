@@ -516,3 +516,30 @@ html{scroll-padding-top:92px}
  .product-image{height:145px}
  .product-details-button,.product-add-cart{font-size:7px;letter-spacing:.02em}
 }
+
+
+/* Give Shop the same prominent navigation treatment as Information. */
+.desktop-nav a[href="#catalogue"],.mobile-nav a[href="#catalogue"]{
+  color:var(--green);
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.025em;
+}
+.desktop-nav a[href="#catalogue"]{
+  display:inline-flex;
+  align-items:center;
+  padding:12px 17px;
+  border:1px solid var(--green);
+  border-radius:2px;
+  background:var(--green);
+  color:#fff;
+}
+.desktop-nav a[href="#catalogue"]:hover{background:var(--green2);color:#fff}
+.mobile-nav a[href="#catalogue"]{
+  display:block;
+  padding:14px 16px;
+  background:var(--green);
+  color:#fff;
+  border-left:3px solid #9aaf9c;
+}
+.mobile-nav a[href="#catalogue"]:hover{background:var(--green2);color:#fff}
