@@ -1,5 +1,20 @@
 [
   {
+    "id": "1798876904621",
+    "name": "HP OMEN 5 PAVILION (Gaming PC)",
+    "category": "Electronics",
+    "price": 1200000,
+    "estimatedWeightKg": null,
+    "description": "Second-Hand HP OMEN 5 (Pavilion Gaming 5), i5-9300H, GTX 1650 dedicated 4GB graphics\n16GB RAM + 512GB SSD, good condition, only minor signs of use, full RGB adjustable backlit keyboard, cool gaming chassis, dedicated gaming control console, supports multiple gaming modes, one-key boost mode, 15.5-inch ultra-HD screen, equipped with 144Hz high refresh rate, giving you the ultimate gaming experience! 600,000+ benchmark score, easily runs CF, CS, Valorant, Naraka: Bladepoint, GTA5 and other major games! No disassembly, no repairs, no hidden defects, has undergone intensive testing! Full-machine 1-year warranty",
+    "images": [
+      "products/1798876904621-1798876908292-1.jpg",
+      "products/1798876904621-1798876908292-2.jpg",
+      "products/1798876904621-1798876908292-3.jpg",
+      "products/1798876904621-1798876908292-4.jpg",
+      "products/1798876904621-1798876908292-5.jpg"
+    ]
+  },
+  {
     "id": "1798876369591",
     "name": "iPhone 17 Pro",
     "category": "Electronics",
@@ -46,4 +61,4 @@
       "products/1798822531086-10.jpg"
     ]
   }
-]
+]\n
