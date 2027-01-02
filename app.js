@@ -20,9 +20,9 @@ function productImages(p){if(Array.isArray(p.images)&&p.images.length)return p.i
 function getProductChoices(p){
  const d=String(p.description||'');let sizes=[];
  const m=d.match(/Available Sizes?:\s*([^\n]+)/i);
- if(m){const raw=m[1].trim();const range=raw.match(/^(\d+)\s*[-–]\s*(\d+)$/);if(range){const a=+range[1],b=+range[2];if(b>=a&&b-a<=30)sizes=Array.from({length:b-a+1},(_,i)=>String(a+i));}else sizes=raw.split(/[,/|]/).map(x=>x.trim()).filter(Boolean);}
+ if(m){const raw=m[1].trim();const range=raw.match(/^(\d+)\s*[-–]\s*(\d+)$/);if(range){const a=+range[1],b=+range[2];if(b>=a&&b-a<=30)sizes=Array.from({length:b-a+1},(_,i)=>String(a+i));}else sizes=raw.split(/,|\/|\||\band\b/i).map(x=>x.trim().replace(/[.]+$/,'')).filter(Boolean);}
  else{const block=d.match(/(?:^|\n)Sizes\s*\n([\s\S]*?)(?=\n[A-Z][^\n]*:|$)/i);if(block)sizes=[...block[1].matchAll(/^\s*([A-Za-z0-9]+)\s*:/gm)].map(x=>x[1]);}
- const cm=d.match(/Available colours?:\s*([^\n]+)/i);const colors=cm?cm[1].split(/[,/|]/).map(x=>x.trim()).filter(Boolean):[];
+ const cm=d.match(/Available colours?:\s*([^\n]+)/i);const colors=cm?cm[1].split(/,|\/|\||\band\b/i).map(x=>x.trim().replace(/[.]+$/,'')).filter(Boolean):[];
  return {sizes:[...new Set(sizes)],colors:[...new Set(colors)]};
 }
 function optionText(o){return [o.size?'Size: '+o.size:'',o.color?'Colour: '+o.color:''].filter(Boolean).join(' · ');}
