@@ -72,7 +72,6 @@ function openProductDetails(product){
               <div><span>Fruit, perfumes &amp; supplements</span><b>$14 / kg</b></div>
             </div>
             <p class="cargo-rate-note">* Starred items can also ship via Hong Kong for $14/kg. Food, medicines, cosmetics, fruit, perfumes and supplements require valid import permits before express clearance. Rates are provided by Flightmode Logistics and may depend on the item and route. Confirm the final chargeable weight and fee directly with the cargo company. All cargo charges are separate from the ZENO20 product price.</p>
-            <p><strong>FLIGHTMODE LOGISTICS WHATSAPP:</strong> <a href="https://wa.me/8617825592230" target="_blank" rel="noopener noreferrer">+86 178 2559 2230 ↗</a></p>
           </div>
         </details>
         <a class="z20-detail-enquire" target="_blank" rel="noopener noreferrer">ENQUIRE ON WHATSAPP ↗</a>
@@ -81,6 +80,9 @@ function openProductDetails(product){
     </div>
   </section>`;
   document.body.appendChild(overlay);
+  const detailHistoryKey='z20ProductDetails';
+  history.pushState({[detailHistoryKey]:true},'',location.pathname+location.search+'#product-details');
+  let closingFromHistory=false;
   const main=overlay.querySelector('.z20-detail-main-photo');
   const thumbs=overlay.querySelector('.z20-detail-thumbs');
   const photoCount=overlay.querySelector('.z20-detail-photo-count');
@@ -102,7 +104,9 @@ function openProductDetails(product){
   }
   overlay.querySelector('.z20-detail-description').textContent=product.description||'No additional description provided.';
   overlay.querySelector('.z20-detail-enquire').href=whatsappUrl(product);
-  const addDetail=document.createElement('button');addDetail.type='button';addDetail.className='z20-detail-add-cart';addDetail.textContent='ADD TO CART';addDetail.onclick=()=>{addToCart(product);addDetail.textContent='ADDED TO CART ✓';};overlay.querySelector('.z20-detail-enquire').insertAdjacentElement('beforebegin',addDetail);
+  const addDetail=document.createElement('button');addDetail.type='button';addDetail.className='z20-detail-add-cart';addDetail.textContent='ADD TO CART';addDetail.onclick=()=>{addToCart(product);addDetail.textContent='ADDED TO CART ✓';};
+  const cargoRates=overlay.querySelector('.z20-detail-cargo-rates');
+  cargoRates.insertAdjacentElement('beforebegin',addDetail);
   function show(n){
     if(!photos.length){main.style.display='none';prev.style.display='none';next.style.display='none';photoCount.textContent='No photos available';return;}
     index=(n+photos.length)%photos.length;main.src=photos[index];main.alt=product.name+' — photo '+(index+1);
@@ -112,10 +116,12 @@ function openProductDetails(product){
   }
   photos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='z20-detail-thumb';const im=document.createElement('img');im.src=src;im.alt='View photo '+(i+1);b.appendChild(im);b.onclick=()=>show(i);thumbs.appendChild(b);});
   prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);
-  const close=()=>{overlay.remove();document.removeEventListener('keydown',keys);};
-  overlay.querySelector('.z20-detail-close').onclick=close;
-  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
-  const keys=e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);};
+  const close=(fromHistory=false)=>{if(!overlay.isConnected)return;overlay.remove();document.removeEventListener('keydown',keys);if(!fromHistory&&history.state&&history.state.z20ProductDetails){history.back();}};
+  const onPopState=()=>{if(overlay.isConnected)close(true);};
+  window.addEventListener('popstate',onPopState,{once:true});
+  overlay.querySelector('.z20-detail-close').onclick=()=>close(false);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)close(false);});
+  const keys=e=>{if(e.key==='Escape')close(false);if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);};
   document.addEventListener('keydown',keys);
   show(0);
 }
