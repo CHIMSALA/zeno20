@@ -41,6 +41,40 @@ function openProductDetails(product){
         <h2 class="z20-detail-name"></h2>
         <div class="z20-detail-price"></div>
         <div class="z20-detail-description"></div>
+        <details class="cargo-rates z20-detail-cargo-rates">
+          <summary><span>View air cargo rates</span><span class="cargo-rates-toggle" aria-hidden="true">+</span></summary>
+          <div class="cargo-rates-content">
+            <h4>FLIGHTMODE LOGISTICS · CHINA → TANZANIA</h4>
+            <p>Guangzhou &amp; Hong Kong to Dar es Salaam.</p>
+            <h4>GENERAL CARGO RATES</h4>
+            <div class="cargo-service-grid">
+              <div><strong>EXPRESS</strong><b>$16 / kg</b><small>Normal / Hong Kong goods · 1–3 days</small></div>
+              <div><strong>STANDARD CARGO</strong><b>$14 / kg</b><small>Normal goods · 5–7 days</small></div>
+            </div>
+            <h4>EXPRESS ITEM RATES · 1–3 DAYS</h4>
+            <div class="cargo-rate-list">
+              <div><span>Laptops under 3.8 kg</span><b>$50 each</b></div>
+              <div><span>Laptops over 3.8 kg*</span><b>$14 / kg</b></div>
+              <div><span>Smartphones &amp; cameras</span><b>$25 each</b></div>
+              <div><span>Documents</span><b>$20 each</b></div>
+              <div><span>Adult tablets</span><b>$30 each</b></div>
+              <div><span>Kids’ tablets*</span><b>$15 / kg</b></div>
+              <div><span>Desktops &amp; PlayStations*</span><b>$14 / kg</b></div>
+              <div><span>Speakers &amp; professional cameras*</span><b>$14 / kg</b></div>
+              <div><span>Smartwatches &amp; AirPods*</span><b>$14 / kg</b></div>
+            </div>
+            <h4>HONG KONG ROUTE · APPROX. 14 DAYS</h4>
+            <div class="cargo-rate-list">
+              <div><span>Mobile phones &amp; routers</span><b>$13.50 / kg</b></div>
+              <div><span>Customs-declared goods (additional fee)</span><b>$13.50 / kg + $100</b></div>
+              <div><span>Other goods with external batteries</span><b>$13.50 / kg</b></div>
+              <div><span>Food, medicines &amp; cosmetics</span><b>$14 / kg</b></div>
+              <div><span>Fruit, perfumes &amp; supplements</span><b>$14 / kg</b></div>
+            </div>
+            <p class="cargo-rate-note">* Starred items can also ship via Hong Kong for $14/kg. Food, medicines, cosmetics, fruit, perfumes and supplements require valid import permits before express clearance. Rates are provided by Flightmode Logistics and may depend on the item and route. Confirm the final chargeable weight and fee directly with the cargo company. All cargo charges are separate from the ZENO20 product price.</p>
+            <p><strong>FLIGHTMODE LOGISTICS WHATSAPP:</strong> <a href="https://wa.me/8617825592230" target="_blank" rel="noopener noreferrer">+86 178 2559 2230 ↗</a></p>
+          </div>
+        </details>
         <a class="z20-detail-enquire" target="_blank" rel="noopener noreferrer">ENQUIRE ON WHATSAPP ↗</a>
         <p class="z20-detail-note">Product price only. Shipping is quoted separately.</p>
       </div>
