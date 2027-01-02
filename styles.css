@@ -558,3 +558,31 @@ html{scroll-padding-top:92px}
 /* ZENO20 shopping improvements */
 .z20-stock-badge{display:inline-flex;margin:7px 0 3px;padding:5px 9px;border-radius:20px;background:#e7eee8;color:#173d35;font-size:11px;font-weight:700;letter-spacing:.04em}.z20-stock-badge.out{background:#f8e7e4;color:#9b342b}.z20-stock-badge.soon{background:#f5efdc;color:#80621e}
 .z20-image-lightbox{position:fixed;inset:0;z-index:10020;background:rgba(10,15,12,.94);display:flex;align-items:center;justify-content:center;padding:24px}.z20-image-lightbox img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:8px}.z20-image-lightbox button{position:absolute;top:18px;right:22px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#173d35;font-size:30px;cursor:pointer}
+
+
+/* Consistent product-card actions and guided WhatsApp enquiries */
+.product-bottom{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px!important}
+.product-bottom .product-price{grid-column:1/-1;margin-right:0!important}
+.product-bottom .product-details-button,
+.product-bottom .inquire-button{
+  display:flex;align-items:center;justify-content:center;width:100%;min-width:0;
+  min-height:42px;padding:10px 8px;border:1px solid var(--green);border-radius:7px;
+  background:var(--green);color:#fff;text-align:center;text-decoration:none;
+  font:800 9px var(--sans);letter-spacing:.055em;line-height:1.25;cursor:pointer;
+}
+.product-bottom .product-details-button:hover,
+.product-bottom .inquire-button:hover{background:var(--green2);border-color:var(--green2);color:#fff}
+.product-bottom .inquire-button{margin:0!important;justify-self:stretch}
+.z20-detail-enquire{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
+  margin:10px 0 0;padding:16px 20px;border:1px solid var(--green);border-radius:7px;
+  background:var(--green);color:#fff;text-decoration:none;text-align:center;
+  font:700 11px var(--sans);letter-spacing:.08em;cursor:pointer;
+}
+.z20-detail-enquire:hover{background:var(--green2);color:#fff}
+.z20-choice-required{padding:10px;border:1px solid #b77945;border-radius:8px;background:#fff8ef}
+.z20-choice-required:before{content:"Please select all required options before continuing.";display:block;margin-bottom:10px;color:#87552c;font-size:12px;font-weight:700}
+@media(max-width:650px){
+ .product-bottom{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .product-bottom .product-details-button,.product-bottom .inquire-button{min-height:40px;padding:8px 4px;font-size:8px}
+}
