@@ -192,3 +192,85 @@
   .category-chips::-webkit-scrollbar{display:none}
   .category-chips .category-chip{white-space:nowrap;flex:none}
 }
+
+/* ZENO20 brand polish — editorial product-led hero and clearer shopping hierarchy */
+.announcement{height:34px;font-size:10px;letter-spacing:.16em}
+.site-header{height:88px}
+.brand-logo{display:flex;align-items:center}
+.brand-logo img{display:block;width:142px;height:auto;max-height:56px;object-fit:contain}
+.desktop-nav a{font-size:13px}
+.header-cta{font-size:12px;padding:14px 20px}
+.hero{padding-top:72px;padding-bottom:78px;min-height:620px;grid-template-columns:1fr 1fr;gap:6%}
+.hero h1{font-size:clamp(58px,6.4vw,88px);line-height:.99;letter-spacing:-.078em}
+.hero-description{font-size:15px;line-height:1.85;max-width:490px;color:#5f6a61}
+.hero .primary-button{font-size:12px;padding:17px 22px}
+.hero-footnote{font-size:11px;margin-top:48px}
+.hero-product-stage{height:490px;padding:22px 25px;background:#e7e9df;position:relative;isolation:isolate}
+.hero-product-stage:before{content:"";position:absolute;inset:13% 12% 10%;background:#d4ddcf;z-index:-1}
+.hero-stage-top{display:flex;justify-content:space-between;color:#536b58;font-size:9px;font-weight:700;letter-spacing:.16em}
+.hero-stage-photo{position:absolute;inset:55px 12% 104px;display:flex;align-items:center;justify-content:center}
+.hero-stage-photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 22px 20px #253c2b20)}
+.hero-stage-caption{position:absolute;left:25px;right:25px;bottom:21px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;color:var(--green)}
+.hero-stage-index{grid-column:1/-1;font-size:8px;letter-spacing:.16em;color:#728174}
+.hero-stage-caption strong{font-family:var(--display);font-size:24px;line-height:1.08;letter-spacing:-.05em;font-weight:600}
+.hero-stage-note{font-size:8px;letter-spacing:.12em;text-align:right;color:#718174}
+.hero-stage-seal{position:absolute;right:7%;top:22%;width:78px;height:78px;border-radius:50%;background:var(--green);color:#f7f5ec;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-size:7px;line-height:1.5;letter-spacing:.1em;box-shadow:0 8px 24px #1b38231c}
+.hero-stage-seal b{font-size:9px}
+.trust-strip{max-width:1190px;margin:0 auto;padding:25px 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trust-strip>div{display:grid;grid-template-columns:25px 1fr;column-gap:10px;align-items:center}
+.trust-strip>div>span{grid-row:1/3;font-size:10px;color:#91a391}
+.trust-strip strong{font-family:var(--display);font-size:13px;font-weight:650;color:var(--green)}
+.trust-strip small{font-size:10px;color:#818a80;margin-top:3px}
+.catalogue-section{padding-top:78px}
+.section-heading h2{font-size:clamp(36px,4.2vw,52px)}
+.category-dropdown{border:1px solid #cbd5ca;background:#fffefa;color:var(--green);padding:11px 36px 11px 13px;font:12px var(--sans);border-radius:0;min-width:190px}
+.category-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.category-chip{font-size:11px;padding:10px 13px}
+.search-box input{font-size:13px}
+.result-line{font-size:10px}
+.product-grid{gap:28px 19px}
+.product-image{height:260px}
+.product-info{padding:18px 17px}
+.product-category{font-size:9px}
+.product-name{font-size:15px}
+.product-description{font-size:11px;line-height:1.65}
+.product-price{font-size:13px}
+.inquire-button{font-size:9px}
+.about-section{padding-top:100px;padding-bottom:90px}
+.step h3{font-size:16px}
+.step p{font-size:12px}
+.shipping-section{padding-top:48px}
+.footer-brand img{width:132px;max-height:50px}
+@media(max-width:900px){
+ .hero{min-height:0;padding-top:58px;padding-bottom:62px}
+ .hero-product-stage{height:420px}
+ .trust-strip{margin:0 5%;grid-template-columns:repeat(2,1fr);row-gap:20px}
+ .product-image{height:220px}
+}
+@media(max-width:650px){
+ .announcement{height:30px;font-size:8px;letter-spacing:.1em;padding:0 8px;text-align:center}
+ .site-header{height:70px}
+ .brand-logo img{width:122px;max-height:48px}
+ .hero{padding-top:48px;padding-bottom:48px;gap:35px}
+ .hero h1{font-size:clamp(52px,14vw,68px)}
+ .hero-description{font-size:13px}
+ .hero-product-stage{height:360px;padding:17px}
+ .hero-stage-photo{inset:48px 8% 94px}
+ .hero-stage-caption{left:17px;right:17px;bottom:17px}
+ .hero-stage-caption strong{font-size:21px}
+ .hero-stage-note{font-size:7px}
+ .hero-stage-seal{width:64px;height:64px;right:6%;top:20%;font-size:6px}
+ .trust-strip{padding:20px 0;margin:0 5%;gap:17px 10px}
+ .trust-strip strong{font-size:12px}
+ .trust-strip small{font-size:9px}
+ .catalogue-section{padding-top:58px}
+ .category-dropdown{width:100%;margin-bottom:5px}
+ .category-chips{margin-top:8px}
+ .product-image{height:180px}
+ .product-info{padding:12px 10px}
+ .product-name{font-size:13px}
+ .product-description{font-size:10px}
+ .about-section{padding-top:70px}
+ .footer-brand img{width:112px}
+}
+@media(max-width:380px){.hero-product-stage{height:325px}.product-image{height:155px}}
