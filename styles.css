@@ -543,3 +543,14 @@ html{scroll-padding-top:92px}
   border-left:3px solid #9aaf9c;
 }
 .mobile-nav a[href="#catalogue"]:hover{background:var(--green2);color:#fff}
+
+/* Equal green prominence for both primary navigation links. */
+.desktop-nav a[href="#catalogue"],.desktop-nav a[href="info.html"],.mobile-nav a[href="#catalogue"],.mobile-nav a[href="info.html"]{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important;font-weight:800!important;}
+.desktop-nav a[href="#catalogue"],.desktop-nav a[href="info.html"]{display:inline-flex;align-items:center;padding:12px 17px;border:1px solid var(--green);border-radius:2px;}
+.desktop-nav a[href="#catalogue"]:hover,.desktop-nav a[href="info.html"]:hover,.mobile-nav a[href="#catalogue"]:hover,.mobile-nav a[href="info.html"]:hover{background:var(--green2)!important;color:#fff!important;}
+.mobile-nav a[href="#catalogue"],.mobile-nav a[href="info.html"]{display:block;padding:14px 16px;border-left:3px solid #9aaf9c;}
+.z20-detail-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 4px;}
+.z20-choice-field{display:flex;flex-direction:column;gap:7px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.04em;}
+.z20-choice-field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cbd8ca;border-radius:7px;background:#fffefa;color:var(--green);font:600 13px var(--sans);}
+.z20-cart-item-info small{display:block;margin:5px 0;color:var(--green);font-size:12px;font-weight:700;}
+@media(max-width:480px){.z20-detail-choices{grid-template-columns:1fr;}}
