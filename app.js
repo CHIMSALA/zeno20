@@ -52,6 +52,18 @@ function openProductDetails(product){
   overlay.querySelector('.z20-detail-category').textContent=product.category||'';
   overlay.querySelector('.z20-detail-name').textContent=product.name||'';
   overlay.querySelector('.z20-detail-price').textContent=money(product.price);
+  const weight=Number(product.estimatedWeightKg);
+  if(Number.isFinite(weight)&&weight>0){
+    const weightLine=document.createElement('p');
+    weightLine.className='z20-detail-weight';
+    weightLine.textContent='Estimated packed weight: From '+weight.toLocaleString('en-US',{maximumFractionDigits:2})+' kg';
+    const weightNote=document.createElement('p');
+    weightNote.className='z20-detail-weight-note';
+    weightNote.textContent='Estimate only. Final chargeable weight is confirmed by the cargo company.';
+    const priceEl=overlay.querySelector('.z20-detail-price');
+    priceEl.insertAdjacentElement('afterend',weightLine);
+    weightLine.insertAdjacentElement('afterend',weightNote);
+  }
   overlay.querySelector('.z20-detail-description').textContent=product.description||'No additional description provided.';
   overlay.querySelector('.z20-detail-enquire').href=whatsappUrl(product);
   function show(n){
