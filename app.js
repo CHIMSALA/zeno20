@@ -12,18 +12,9 @@ const DEMO_PRODUCTS = [
   {id:'demo-8',name:'Portable Bluetooth Speaker',category:'Electronics',price:99000,description:'A sample listing. Replace with your product details.',images:[]}
 ];
 let PRODUCTS=[...DEMO_PRODUCTS], activeCategory='All categories';
-let PRICING={cnyToTzs:0,markupPercent:20,minProfitTzs:2000,roundToTzs:500};
+
 const $=id=>document.getElementById(id);
-function getSellingPrice(product){
-  const cny=Number(product.supplierPriceCny),rate=Number(PRICING.cnyToTzs);
-  if(Number.isFinite(cny)&&cny>0&&Number.isFinite(rate)&&rate>0){
-    const cost=cny*rate;
-    const target=Math.max(cost*(1+Number(PRICING.markupPercent||0)/100),cost+Number(PRICING.minProfitTzs||0));
-    const step=Math.max(1,Number(PRICING.roundToTzs)||1);
-    return Math.ceil(target/step)*step;
-  }
-  return Number(product.price)||0;
-}
+function getSellingPrice(product){return Number(product.price)||0;}
 function money(value){return 'TSh '+Number(value).toLocaleString('en-US');}
 function productImages(p){if(Array.isArray(p.images)&&p.images.length)return p.images;if(p.image)return [p.image];return [];}
 function whatsappUrl(p){const msg=`Hello ZENO20, I would like to enquire about: ${p.name}. Listed price: ${money(getSellingPrice(p))}. Is it available?`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
@@ -124,7 +115,7 @@ function renderCategories(){
 }
 function renderProducts(){
   const q=$('searchInput').value.trim().toLowerCase();
-  const filtered=PRODUCTS.filter(p=>(activeCategory==='All categories'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||''}`).toLowerCase().includes(q));
+  const filtered=PRODUCTS.filter(p=>Number(p.price)>0&&(activeCategory==='All categories'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description||''}`).toLowerCase().includes(q));
   const grid=$('productGrid');grid.innerHTML='';
   $('resultCount').textContent=`${filtered.length} ${filtered.length===1?'item':'items'}`;$('emptyState').hidden=filtered.length!==0;
   filtered.forEach(p=>{
@@ -150,8 +141,6 @@ function renderProducts(){
   });
 }
 async function loadPublishedProducts(){
-  try{const response=await fetch(`pricing.json?v=${Date.now()}`,{cache:'no-store'});if(response.ok){const settings=await response.json();PRICING={...PRICING,...settings};}}
-  catch(error){console.info('ZENO20: Using default pricing settings.',error);}
   try{const response=await fetch(`products.json?v=${Date.now()}`,{cache:'no-store'});if(!response.ok)throw new Error('Product list not published yet.');const data=await response.json();if(Array.isArray(data))PRODUCTS=data;}
   catch(error){console.info('ZENO20: Showing starter catalogue until products are published.',error);}
   renderProducts();
