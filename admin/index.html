@@ -106,7 +106,7 @@ const btn=$('publish');btn.disabled=true;
 try{
 const pending=[];
 for(const p of products){p.images=p.images||[];let n=0;for(const file of (p._newFiles||[])){const path='products/'+p.id+'-'+Date.now()+'-'+(++n)+'.jpg';p.images.push(path);pending.push({file,path})}delete p._newFiles}
-const json=JSON.stringify(products,null,2)+'\\n';
+const json=JSON.stringify(products,null,2)+'\n';
 status('publishStatus',pending.length?'Preparing '+pending.length+' photo(s) for one fast publish...':'Publishing catalogue...');
 await publishGitTree(pending,json);
 status('publishStatus','Published successfully. Photos and catalogue were uploaded together in one update. Website deployment may take a short moment.');
