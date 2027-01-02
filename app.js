@@ -14,7 +14,7 @@ const DEMO_PRODUCTS = [
 let PRODUCTS=[...DEMO_PRODUCTS], activeCategory='All categories',CNY_TO_TZS=0,ROUND_TO_TZS=500;
 
 const $=id=>document.getElementById(id);
-function getSellingPrice(product){const cny=Number(product.sellingPriceCny);if(cny>0&&CNY_TO_TZS>0){const raw=cny*CNY_TO_TZS;const step=ROUND_TO_TZS===1000?1000:500;return Math.round(raw/step)*step;}return Number(product.price)||0;}
+function getSellingPrice(product){const cny=Number(product.sellingPriceCny);if(cny>0&&CNY_TO_TZS>0){const raw=cny*CNY_TO_TZS;const step=ROUND_TO_TZS===1000?1000:500;return Math.ceil(raw/step)*step;}return Number(product.price)||0;}
 function money(value){return 'TSh '+Number(value).toLocaleString('en-US');}
 function productImages(p){if(Array.isArray(p.images)&&p.images.length)return p.images;if(p.image)return [p.image];return [];}
 function whatsappUrl(p){const msg=`Hello ZENO20, I would like to enquire about: ${p.name}. Listed price: ${money(getSellingPrice(p))}. Is it available?`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
