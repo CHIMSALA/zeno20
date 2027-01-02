@@ -26,7 +26,7 @@ function getProductChoices(p){
  return {sizes:[...new Set(sizes)],colors:[...new Set(colors)]};
 }
 function optionText(o){return [o.size?'Size: '+o.size:'',o.color?'Colour: '+o.color:''].filter(Boolean).join(' · ');}
-function whatsappUrl(p){const msg=`Hello ZENO20, I would like to enquire about: ${p.name}. Listed price: ${money(getSellingPrice(p))}. Is it available?`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
+function whatsappUrl(p,o={}){const options=optionText(o);const msg=`Hello ZENO20, I would like to enquire about: ${p.name}. Listed price: ${money(getSellingPrice(p))}.${options?' Selected options: '+options+'.':''} Please confirm availability and the next steps.`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;}
 function openProductDetails(product){
   const photos=productImages(product);
   const choices=getProductChoices(product),selected={size:'',color:''};
@@ -114,9 +114,12 @@ function openProductDetails(product){
   }
   overlay.querySelector('.z20-detail-description').textContent=product.description||'No additional description provided.';
   const choiceWrap=overlay.querySelector('.z20-detail-choices');
-  function addChoice(label,values,key){if(!values.length)return;const field=document.createElement('label');field.className='z20-choice-field';const caption=document.createElement('span');caption.textContent=label;const select=document.createElement('select');select.setAttribute('aria-label','Choose '+label.toLowerCase());const ph=document.createElement('option');ph.value='';ph.textContent='Select '+label.toLowerCase();ph.disabled=true;ph.selected=true;select.appendChild(ph);values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;select.appendChild(o);});select.onchange=()=>selected[key]=select.value;field.append(caption,select);choiceWrap.appendChild(field);}
+  function addChoice(label,values,key){if(!values.length)return;const field=document.createElement('label');field.className='z20-choice-field';const caption=document.createElement('span');caption.textContent=label;const select=document.createElement('select');select.setAttribute('aria-label','Choose '+label.toLowerCase());const ph=document.createElement('option');ph.value='';ph.textContent='Select '+label.toLowerCase();ph.disabled=true;ph.selected=true;select.appendChild(ph);values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;select.appendChild(o);});select.onchange=()=>{selected[key]=select.value;updateEnquiryLink();};field.append(caption,select);choiceWrap.appendChild(field);}
   addChoice('Size',choices.sizes,'size');addChoice('Colour',choices.colors,'color');
-  overlay.querySelector('.z20-detail-enquire').href=whatsappUrl(product);
+  const enquiry=overlay.querySelector('.z20-detail-enquire');
+  function updateEnquiryLink(){enquiry.href=whatsappUrl(product,selected);}
+  updateEnquiryLink();
+  enquiry.addEventListener('click',e=>{if((choices.sizes.length&&!selected.size)||(choices.colors.length&&!selected.color)){e.preventDefault();choiceWrap.classList.add('z20-choice-required');choiceWrap.scrollIntoView({behavior:'smooth',block:'center'});return;}updateEnquiryLink();});
   const addDetail=document.createElement('button');addDetail.type='button';addDetail.className='z20-detail-add-cart';addDetail.textContent=String(product.availability||'Available')==='Available'?'ADD TO CART':'CURRENTLY '+String(product.availability||'Available').toUpperCase();addDetail.disabled=String(product.availability||'Available')!=='Available';addDetail.onclick=()=>{if((choices.sizes.length&&!selected.size)||(choices.colors.length&&!selected.color)){choiceWrap.classList.add('z20-choice-required');choiceWrap.scrollIntoView({behavior:'smooth',block:'center'});return;}addToCart(product,selected);addDetail.textContent='ADDED TO CART ✓';};
   const cargoRates=overlay.querySelector('.z20-detail-cargo-rates');
   cargoRates.insertAdjacentElement('beforebegin',addDetail);
@@ -236,11 +239,8 @@ function renderProducts(){
     if(Number.isFinite(weight)&&weight>0){weightLine=document.createElement('p');weightLine.className='product-estimated-weight';weightLine.textContent='Estimated packed weight: From '+weight.toLocaleString('en-US',{maximumFractionDigits:2})+' kg';}
     const price=document.createElement('strong');price.className='product-price';price.textContent=money(getSellingPrice(p));
     const details=document.createElement('button');details.type='button';details.className='product-details-button';details.textContent='VIEW DETAILS';details.setAttribute('aria-label','View details for '+p.name);details.onclick=()=>openProductDetails(p);
-    const choices=getProductChoices(p);
-    let add=null;
-    if(availability==='Available'&&!choices.sizes.length&&!choices.colors.length){add=document.createElement('button');add.type='button';add.className='product-add-cart';add.textContent='ADD TO CART';add.setAttribute('aria-label','Add '+p.name+' to cart');add.onclick=()=>addToCart(p);}
-    const link=document.createElement('a');link.className='inquire-button';link.textContent='ENQUIRE ↗';link.href=whatsappUrl(p);link.target='_blank';link.rel='noopener noreferrer';
-    bottom.append(price,details);if(add)bottom.appendChild(add);bottom.appendChild(link);info.append(cat,stock,name);if(weightLine)info.appendChild(weightLine);info.append(bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
+    const link=document.createElement('button');link.type='button';link.className='inquire-button';link.textContent='ENQUIRE ↗';link.setAttribute('aria-label','Select product options and enquire about '+p.name);link.onclick=()=>openProductDetails(p); 
+    bottom.append(price,details,link);info.append(cat,stock,name);if(weightLine)info.appendChild(weightLine);info.append(bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
   });
 }
 async function loadPublishedProducts(){
