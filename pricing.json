@@ -1,6 +1,7 @@
 {
-  "cnyToTzs": 0,
-  "markupPercent": 20,
+  "cnyToTzs": 434,
+  "markupPercent": 32.2,
   "minProfitTzs": 2000,
-  "roundToTzs": 500
+  "roundToTzs": 500,
+  "updatedAt": "2027-01-02T09:10:29.404Z"
 }
