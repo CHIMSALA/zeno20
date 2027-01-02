@@ -130,9 +130,12 @@ function renderProducts(){
     const name=document.createElement('h3');name.className='product-name';name.textContent=p.name;
     const desc=document.createElement('p');desc.className='product-description';desc.textContent=p.description||'';
     const bottom=document.createElement('div');bottom.className='product-bottom';
+    const weight=Number(p.estimatedWeightKg);
+    let weightLine=null;
+    if(Number.isFinite(weight)&&weight>0){weightLine=document.createElement('p');weightLine.className='product-estimated-weight';weightLine.textContent='Estimated packed weight: From '+weight.toLocaleString('en-US',{maximumFractionDigits:2})+' kg';}
     const price=document.createElement('strong');price.className='product-price';price.textContent=money(p.price);
     const link=document.createElement('a');link.className='inquire-button';link.textContent='ENQUIRE ↗';link.href=whatsappUrl(p);link.target='_blank';link.rel='noopener noreferrer';
-    bottom.append(price,link);info.append(cat,name,desc,bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
+    bottom.append(price,link);info.append(cat,name,desc);if(weightLine)info.appendChild(weightLine);info.append(bottom);card.append(image,info);card.classList.add('product-card-clickable');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' photos and details');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openProductDetails(p);});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProductDetails(p);}});grid.appendChild(card);
   });
 }
 async function loadPublishedProducts(){
