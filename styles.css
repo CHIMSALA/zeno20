@@ -407,3 +407,18 @@
 .info-page-intro .primary-button{display:inline-block}
 .catalogue-section{padding-top:42px}
 @media(max-width:650px){.info-page-intro{padding:44px 6% 35px}.catalogue-section{padding-top:30px}.section-heading h2{font-size:36px}}
+
+
+/* Product details: clear action hierarchy */
+.z20-detail-add-cart{display:block;width:100%;min-height:52px;margin:24px 0 12px;padding:16px 20px;background:#173f35;border:1px solid #173f35;color:#fff;text-align:center;font:700 11px var(--sans);letter-spacing:.08em;}
+.z20-detail-cargo-rates{margin:0 0 12px;border:0;background:transparent;}
+.z20-detail-cargo-rates>summary{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:16px 20px;background:#173f35;color:#fff;border:1px solid #173f35;font-size:11px;font-weight:700;letter-spacing:.08em;}
+.z20-detail-cargo-rates>summary:hover{background:#285b4b;}
+.z20-detail-cargo-rates .cargo-rates-toggle{border-color:#ffffff80;color:#fff;}
+.z20-detail-cargo-rates[open]>summary{border-bottom:1px solid #ffffff40;}
+.z20-detail-enquire{display:block;width:100%;min-height:52px;margin-top:12px;padding:17px 20px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;}
+@media(max-width:650px){.z20-detail-add-cart,.z20-detail-cargo-rates>summary,.z20-detail-enquire{min-height:54px;font-size:11px;}}
+/* Make the Information destination clearly visible in the shop header. */
+.desktop-nav a[href="info.html"],.mobile-nav a[href="info.html"]{font-weight:800;color:var(--green);font-size:14px;letter-spacing:.025em;}
+.desktop-nav a[href="info.html"]{padding:12px 16px;border:1px solid #9aaf9c;background:#e9eee7;}
+.mobile-nav a[href="info.html"]{display:block;padding:14px 16px;background:#e9eee7;border-left:3px solid var(--green);}
