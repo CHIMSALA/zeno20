@@ -116,7 +116,7 @@ function openProductDetails(product){
   }
   photos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='z20-detail-thumb';const im=document.createElement('img');im.src=src;im.alt='View photo '+(i+1);b.appendChild(im);b.onclick=()=>show(i);thumbs.appendChild(b);});
   prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);
-  const close=(fromHistory=false)=>{if(!overlay.isConnected)return;overlay.remove();document.removeEventListener('keydown',keys);if(!fromHistory&&history.state&&history.state.z20ProductDetails){history.back();}};
+  const close=(fromHistory=false)=>{if(!overlay.isConnected)return;overlay.remove();document.removeEventListener('keydown',keys);window.removeEventListener('popstate',onPopState);if(!fromHistory&&history.state&&history.state.z20ProductDetails){history.back();}};
   const onPopState=()=>{if(overlay.isConnected)close(true);};
   window.addEventListener('popstate',onPopState,{once:true});
   overlay.querySelector('.z20-detail-close').onclick=()=>close(false);
