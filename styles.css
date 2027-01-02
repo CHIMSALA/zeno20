@@ -327,3 +327,6 @@
 /* Customer-facing estimated packed weight */
 .z20-detail-weight{font-size:14px;font-weight:700;color:#173f35;margin:14px 0 5px;}
 .z20-detail-weight-note{font-size:11px;line-height:1.6;color:#788378;margin:0 0 4px;}
+
+/* Estimated packed weight shown on catalogue cards */
+.product-estimated-weight{font-size:12px;line-height:1.45;font-weight:650;color:#315b4e;background:#edf2ec;border:1px solid #dce6dc;border-radius:8px;padding:7px 9px;margin:10px 0 2px;}
