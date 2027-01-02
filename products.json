@@ -1,5 +1,23 @@
 [
   {
+    "id": "1798882574942",
+    "name": "Stylish Women's Bag",
+    "category": "Shoes & Bags",
+    "price": 0,
+    "sellingPriceCny": 13.8,
+    "estimatedWeightKg": null,
+    "description": "Large-capacity, stylish women's bag: versatile new fashion design with a niche aesthetic, featuring wide shoulder straps for single-shoulder or crossbody wear, shaped like a dumpling.",
+    "images": [
+      "products/1798882574942-1798882735673-1.jpg",
+      "products/1798882574942-1798882735673-2.jpg",
+      "products/1798882574942-1798882735673-3.jpg",
+      "products/1798882574942-1798882735673-4.jpg",
+      "products/1798882574942-1798882735673-5.jpg",
+      "products/1798882574942-1798882735673-6.jpg",
+      "products/1798882574942-1798882735673-7.jpg"
+    ]
+  },
+  {
     "id": "1798876904621",
     "name": "HP OMEN 5 PAVILION (Gaming PC)",
     "category": "Electronics",
